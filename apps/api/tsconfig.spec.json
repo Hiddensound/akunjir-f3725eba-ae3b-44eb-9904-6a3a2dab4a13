@@ -1,0 +1,18 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "out-tsc/spec",
+    "types": ["node", "jest"],
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "target": "es2021",
+    "esModuleInterop": true,
+    "noUnusedLocals": false
+  },
+  "include": ["src/**/*.spec.ts", "src/**/*.test.ts"],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "../../libs/auth/tsconfig.lib.json" },
+    { "path": "../../libs/data/tsconfig.lib.json" }
+  ]
+}

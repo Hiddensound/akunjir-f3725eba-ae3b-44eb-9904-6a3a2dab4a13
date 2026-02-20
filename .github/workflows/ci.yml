@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  main:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Lint
+        run: npx nx run-many -t lint
+
+      - name: Build shared libs
+        run: npx nx run-many -t build --projects=data,auth
+
+      - name: Test
+        run: npx nx run-many -t test
+
+      - name: Build apps
+        run: npx nx run-many -t build --projects=api,dashboard
+
+      - name: Integration tests
+        run: npx nx run api:integration-test

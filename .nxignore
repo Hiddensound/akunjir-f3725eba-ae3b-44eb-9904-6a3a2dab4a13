@@ -1,0 +1,2 @@
+# Exclude the v0.dev design reference from Nx project detection
+_v0-reference/

@@ -1,0 +1,15 @@
+{
+  "name": "api",
+  "root": "apps/api",
+  "projectType": "application",
+  "targets": {
+    "integration-test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{projectRoot}/test-output/jest/coverage"],
+      "options": {
+        "jestConfig": "apps/api/jest.config.ts",
+        "passWithNoTests": false
+      }
+    }
+  }
+}
